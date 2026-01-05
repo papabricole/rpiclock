@@ -5,14 +5,14 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt5 COMPONENTS Core Quick Mqtt REQUIRED)
+find_package(Qt5 COMPONENTS Core Quick Network REQUIRED)
 
 set(HEADERS
-    qmlmqttclient.h
+    haclient.h
 )
 
 set(SOURCES
-    qmlmqttclient.cpp
+    haclient.cpp
     main.cpp
 )
 
@@ -27,7 +27,7 @@ target_compile_definitions(rpiclock PRIVATE $<$<OR:$<CONFIG:Debug>,$<CONFIG:RelW
 target_link_libraries(rpiclock
     Qt5::Core
     Qt5::Quick
-    Qt5::Mqtt
+    Qt5::Network
 )
 
 install(TARGETS rpiclock DESTINATION bin)

@@ -2,7 +2,7 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 
-#include "qmlmqttclient.h"
+#include "haclient.h"
 
 int
 main(int argc, char* argv[])
@@ -11,11 +11,14 @@ main(int argc, char* argv[])
 
     QGuiApplication app(argc, argv);
     app.setOverrideCursor(QCursor(Qt::BlankCursor));
+
+    // This makes HASubscription* a known type to the QML engine
+    qmlRegisterType<HASubscription>(); 
+
+    // Your existing singleton registration
+    qmlRegisterSingletonType<HAClient>("HomeAssistant", 1, 0, "HAClient", HAClient::qmlInstance);
     
     QQmlApplicationEngine engine;
-
-    qmlRegisterType<QmlMqttClient>("MqttClient", 1, 0, "MqttClient");
-    qmlRegisterUncreatableType<QmlMqttSubscription>("MqttClient", 1, 0, "MqttSubscription", QLatin1String("Subscriptions are read-only"));
 
     const QUrl url(QStringLiteral("qrc:/RpiClock.qml"));
     QObject::connect(
